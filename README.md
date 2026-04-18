@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A polished React + TypeScript admin dashboard for vendor monitoring, built with Vite, Tailwind CSS, and Shadcn-style UI primitives.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project demonstrates:
 
-## React Compiler
+- a responsive dashboard shell with a collapsible sidebar
+- a custom vendor breakdown chart
+- an advanced vendor movements table
+- search, sorting, and pagination
+- custom cells for badges, progress bars, and actions
+- a theme-aware design system with updated dashboard styling
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- Shadcn UI patterns with Radix UI primitives
+- Lucide React icons
+- Custom SVG chart implementation for the vendor breakdown section
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Responsive sidebar layout
+- KPI summary cards
+- Vendor Breakdown visualization
+- Vendor Movements data table
+- Search across vendors, owners, regions, status, and tags
+- Column sorting
+- Pagination
+- Status badges
+- Progress indicators
+- Action buttons
+- Dark mode support
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `src/App.tsx` - app shell and providers
+- `src/components/dashboard/DashboardPage.tsx` - dashboard layout, chart, and table
+- `src/components/ui/` - reusable UI primitives
+- `src/constants/index.ts` - dashboard sample data
+- `src/index.css` - theme tokens and global styles
+
+## Getting Started
+
+### 1. Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Start the dev server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### 3. Build for production
+
+```bash
+npm run build
+```
+
+### 4. Run linting
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- The dashboard currently uses a custom SVG chart for the vendor breakdown area.
+- The UI is structured so Recharts can be added later without changing the rest of the page layout.
+- Tooltip usage is wrapped in a top-level provider to support the sidebar and other Radix-based interactions.
+
+## Customization Ideas
+
+- Replace the sample vendor data in `src/constants/index.ts` with API-driven data.
+- Swap the custom chart for Recharts if you want a richer charting API.
+- Add routing for separate pages such as Overview, Vendors, Reports, and Settings.
+- Connect the action buttons to real vendor workflows.

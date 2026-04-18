@@ -1,33 +1,18 @@
-import { cn } from '@/lib/utils';
-
-import Avatar from 'react-avatar';
-
 import {
   Sidebar,
   SidebarHeader,
   SidebarContent,
-  SidebarFooter,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarGroup,
   SidebarGroupContent,
 } from '@/components/ui/sidebar';
-
-import { Button } from '@/components/ui/button';
-
-import { useSidebar } from '@/components/ui/sidebar';
-
-import { LogOutIcon } from 'lucide-react';
 import { Logo } from '@/assets/Logo';
 
 import { APP_SIDEBAR } from '@/constants';
-import { Back, Radius, type ArrowDown } from '@hugeicons/core-free-icons';
-// import { ALL } from 'dns';
-//npm list
 
 export const AppSidebar = () => {
-  const { isMobile } = useSidebar();
   return (
     <Sidebar
       variant='floating'
@@ -36,7 +21,7 @@ export const AppSidebar = () => {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Logo variant={isMobile ? 'default' : 'icon'} />
+            <Logo variant='default' />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
